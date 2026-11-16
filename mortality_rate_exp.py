@@ -1,7 +1,5 @@
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
-import matplotx
 from matplotlib.lines import Line2D
 
 data = pd.read_csv("data.csv")
