@@ -4,16 +4,15 @@ from matplotlib.lines import Line2D
 
 data = pd.read_csv("data.csv")
 
-# under_five_mort_f = data_f[data_f["indicator_abbr"] == "MDG_0000000007"]
-# inft_mort_f = data_f[data_f["indicator_abbr"] == "MDG_0000000001"]
-
-# under_five_mort_m = data_m[data_m["indicator_abbr"] == "MDG_0000000007"]
-# inft_mort_m = data_m[data_m["indicator_abbr"] == "MDG_0000000001"]
-
-# adult_mortality_f = data_f[(data_f["indicator_abbr"] == "WHOSIS_000004")]
-# adult_mortality_m = data_m[(data_m["indicator_abbr"] == "WHOSIS_000004")]
-
 region = ["African", "Americas", "Eastern Mediterranean", "European", "South-East Asia", "Western Pacific"]
+region_colors = {
+    "African": "#4B9CD3",
+    "Americas": "#13294B",
+    "Eastern Mediterranean": "#2C5080",
+    "European": "#B7D7ED",
+    "South-East Asia": "#5B6670",
+    "Western Pacific": "#A2AAAD",
+}
 income_status = ["Low-income", "Lower-middle-income", "Upper-middle-income", "High-income"]
 income_linewidth = {
     "Low-income": 4,
@@ -21,6 +20,8 @@ income_linewidth = {
     "Upper-middle-income": 2,
     "High-income": 1,
 }
+
+plt.rcParams.update({"font.family": "Times New Roman", "font.size": 10})
 
 under_five = data[
     (data["indicator_abbr"] == "MDG_0000000007")
@@ -50,6 +51,7 @@ for region_name in region:
         years,
         means,
         label=region_name,
+        color=region_colors[region_name],
         linewidth=income_linewidth[highest_count[region_name]["status"]],
     )
 
@@ -77,7 +79,7 @@ income_handles = [
 ]
 ax.legend(
     handles=income_handles,
-    title="Majority income status\n(line thickness)",
+    title="Majority income status",
     loc="right",
 )
 
