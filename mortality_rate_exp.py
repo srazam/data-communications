@@ -35,7 +35,8 @@ highest_count = {}
 for region_name in region:
     highest_count.update({region_name : {}})
     regional = under_five[under_five["whoreg6"] == region_name]
-    means = regional.groupby("date")["estimate"].mean().reindex(years)
+    country_means = regional.groupby(["date", "iso3"])["estimate"].mean()
+    means = country_means.groupby("date").mean().reindex(years)
 
     for i in income_status:
         count = regional['wbincome2025'].value_counts().get(i, 0)
@@ -55,7 +56,7 @@ for region_name in region:
         linewidth=income_linewidth[highest_count[region_name]["status"]],
     )
 
-plt.title("Average Under-5 Mortality Rate (per 1000 People) per Year")
+plt.title("Average Under-5 Mortality Rate (per 1000 Live Births) per Year")
 region_handles = [
     Line2D([0], [0], color=line.get_color(), linewidth=2, label=line.get_label())
     for line in ax.lines
