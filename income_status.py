@@ -5,7 +5,10 @@ from matplotlib.patches import Wedge
 region = ["African", "Americas", "Eastern Mediterranean", "European", "South-East Asia", "Western Pacific"]
 income_status = ["Low-income", "Lower-middle-income", "Upper-middle-income", "High-income"]
 data = pd.read_csv("data.csv")
-countries = data.drop_duplicates(subset="iso3", keep="first")
+most_recent_records = data[
+    data["date"].eq(data.groupby("iso3")["date"].transform("max"))
+]
+countries = most_recent_records.drop_duplicates(subset="iso3", keep="first")
 
 highest_count = {}
 low_income_percentages = {}
@@ -28,10 +31,20 @@ for region_name in region:
         else 0
     )
 
-fig, axes = plt.subplots(2, 3, figsize=(12, 7))
+valid_regions = []
+for r in region:
+    if low_income_percentages[r] != 0:
+        valid_regions.append(r)
+
+fig, axes = plt.subplots(
+    1,
+    len(valid_regions),
+    figsize=(4 * len(valid_regions), 4),
+    squeeze=False,
+)
 axes = axes.flatten()
 
-for ax, region_name in zip(axes, region):
+for ax, region_name in zip(axes, valid_regions):
     percentage = low_income_percentages[region_name]
 
     ax.add_patch(
@@ -76,13 +89,10 @@ fig.suptitle("Percent of Countries with Low-Income Status by Region", fontsize=1
 fig.text(
     0.5,
     0.925,
-    "Countries are counted once using their first ISO3 occurrence in the dataset",
+    "Each country's income status is taken from its first record in its most recent year",
     ha="center",
     fontsize=10,
 )
 
 fig.tight_layout(rect=[0, 0, 1, 0.90])
-plt.show()
-
-fig.tight_layout()
 plt.show()
