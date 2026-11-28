@@ -7,7 +7,23 @@ This repository holds the data, code, and visualizations for our DATA 711 projec
 - Present the findings clearly to non-technical decision makers like International NGOs.
 - Help them provide the resources to those countries which are impacted the most.
 
-### 2. Repo Contents
+### 2. Workflow steps
+1. Written in the Project Documentation /documentation folder
+2. Download the "Life expectancy and mortality" dataset from the WHO page.
+   Save it as `data.csv`, and record the download date.
+4. Set up the environment.
+   ```bash
+   git clone <repository-url>
+   cd <repository-folder>
+   python -m venv .venv
+   # Windows: .venv\Scripts\activate    Mac/Linux: source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+5. Analyze and visualize - Run the scripts and notebook (see the table below).
+6. For charts go in `visualizations/`.
+7. README: For reference and workflow
+
+### 3. Repo Contents
 | Path | Type | Purpose |
 |---|---|---|
 | `data.csv` | Data | Project copy of the WHO dataset
@@ -20,39 +36,10 @@ This repository holds the data, code, and visualizations for our DATA 711 projec
 | `visualizations/` | Folder | Saved charts and figures produced by the scripts and notebook. |
 | `documentation/` | Folder | Project related documentation- Project_Documentation.pdf, Project report - Report.pdf. |
 | `requirements.txt` | Config | Python packages needed to run the code. |
-| `.gitignore` | Config | Keeps local files (for example virtual environments and caches) out of version control. Confirm its contents. |
+| `.gitignore` | Config | Keeps local files. |
 | `README.md` | Documentation | This file. We update it as the project changes. |
 
-### 3. Data Variables
-| Code | Indicator |
-|---|---|
-| `WHOSIS_000001` | Life expectancy at birth (years) |
-| `WHOSIS_000015` | Life expectancy at age 60 (years) |
-| `WHOSIS_000002` | Healthy life expectancy (HALE) at birth (years) |
-| `WHOSIS_000007` | Healthy life expectancy (HALE) at age 60 (years) |
-| `WHOSIS_000004` | Adult mortality rate (probability of dying between 15 and 60 years, per 1,000) |
-| `NCDMORT3070` | Probability of dying between age 30 and 70 from cardiovascular disease, cancer, diabetes, or chronic respiratory disease (%) |
-| `NCD_UNDER70` | Premature NCD deaths as a proportion of all NCD deaths (%) |
-| `WHS2_131` | NCD mortality rate, age-standardized (per 100,000) |
-
-### 4. Workflow steps
-
-1. Written in the Project Documentation /documentation folder
-2. Download the "Life expectancy and mortality" dataset from the WHO page.
-   Save it as `data.csv`, and record the download date.
-4. Set up the environment.
-   ```bash
-   git clone <repository-url>
-   cd <repository-folder>
-   python -m venv .venv
-   # Windows: .venv\Scripts\activate    Mac/Linux: source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-5. Analyze and visualize - Run the scripts and notebook (see the table below). Charts go in `visualizations/`.
-6. README: For reference and workflow
-
-### 5. Dataset metadata
-
+### 4. Dataset metadata
 | Field | Value |
 |---|---|
 | **Dataset title** | Life expectancy and mortality (WHO Global Health Observatory) |
@@ -72,9 +59,8 @@ This repository holds the data, code, and visualizations for our DATA 711 projec
 | **Contains personal data?** | No. All values are aggregated national statistics. |
 | **License / terms of use** | Public for research use |
 
----
-### 6. Dataset Variables/Indicators
 
+### 5. Dataset Variables/Indicators
 | Code | Indicator |
 |---|---|
 | `WHOSIS_000001` | Life expectancy at birth (years) |
@@ -86,6 +72,6 @@ This repository holds the data, code, and visualizations for our DATA 711 projec
 | `NCD_UNDER70` | Premature NCD deaths as a proportion of all NCD deaths (%) |
 | `WHS2_131` | NCD mortality rate, age-standardized (per 100,000) |
 
-### 7. Access controls
+### 6. Access controls
 - Repository visibility: Public
 - Edit - Team members of this Group - Sofia Azam, Swati Mishra Bhatnagar, Jackie Castro, Yanfei Liang
