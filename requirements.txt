@@ -1,3 +1,6 @@
 pandas
 matplotlib
 matplotx
+numpy
+openpyxl
+geopandas
