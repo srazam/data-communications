@@ -5,6 +5,8 @@ from matplotlib.patches import Wedge
 region = ["African", "Americas", "Eastern Mediterranean", "European", "South-East Asia", "Western Pacific"]
 income_status = ["Low-income", "Lower-middle-income", "Upper-middle-income", "High-income"]
 data = pd.read_csv("data.csv")
+
+# Get the most recent data record for each country 
 most_recent_records = data[
     data["date"].eq(data.groupby("iso3")["date"].transform("max"))
 ]
@@ -13,8 +15,10 @@ countries = most_recent_records.drop_duplicates(subset="iso3", keep="first")
 highest_count = {}
 low_income_percentages = {}
 
+# Set the font size and type of the chart
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 10})
 
+# For each region, get the number of countries of each income status type 
 for region_name in region:
     highest_count.update({region_name : {}})
     total_countries = 0
@@ -31,11 +35,13 @@ for region_name in region:
         else 0
     )
 
+# Get the region values only where low-income rates aren't 0
 valid_regions = []
 for r in region:
     if low_income_percentages[r] != 0:
         valid_regions.append(r)
 
+# Fix plot size
 fig, axes = plt.subplots(
     1,
     len(valid_regions),
@@ -44,6 +50,7 @@ fig, axes = plt.subplots(
 )
 axes = axes.flatten()
 
+# Create semi-donut charts
 for ax, region_name in zip(axes, valid_regions):
     percentage = low_income_percentages[region_name]
 
@@ -84,6 +91,7 @@ for ax, region_name in zip(axes, valid_regions):
     ax.set_ylim(0, 1)
     ax.axis("off")
 
+# Add title and subtitles
 fig.suptitle("Percent of Countries with Low-Income Status by Region", fontsize=16)
 
 fig.text(
