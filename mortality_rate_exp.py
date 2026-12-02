@@ -5,14 +5,6 @@ from matplotlib.lines import Line2D
 data = pd.read_csv("data.csv")
 
 region = ["African", "Americas", "Eastern Mediterranean", "European", "South-East Asia", "Western Pacific"]
-region_colors = {
-    "African": "#4B9CD3",
-    "Americas": "#13294B",
-    "Eastern Mediterranean": "#2C5080",
-    "European": "#B7D7ED",
-    "South-East Asia": "#5B6670",
-    "Western Pacific": "#A2AAAD",
-}
 income_status = ["Low-income", "Lower-middle-income", "Upper-middle-income", "High-income"]
 income_linewidth = {
     "Low-income": 4,
@@ -21,8 +13,18 @@ income_linewidth = {
     "High-income": 1,
 }
 
+# Set colors for each region and font size/type
+region_colors = {
+    "African": "#4B9CD3",
+    "Americas": "#13294B",
+    "Eastern Mediterranean": "#2C5080",
+    "European": "#B7D7ED",
+    "South-East Asia": "#5B6670",
+    "Western Pacific": "#A2AAAD",
+}
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 10})
 
+# Get only data for the under-5 mortality rate and don't include records where date is null
 under_five = data[
     (data["indicator_abbr"] == "MDG_0000000007")
     & data["subgroup"].isin(["Female", "Male"])
@@ -32,6 +34,7 @@ years = sorted(under_five["date"].dropna().unique())
 fig, ax = plt.subplots()
 highest_count = {}
 
+# for each region, get the mean estimate value for the year and what the majority income status is
 for region_name in region:
     highest_count.update({region_name : {}})
     regional = under_five[under_five["whoreg6"] == region_name]
@@ -56,6 +59,7 @@ for region_name in region:
         linewidth=income_linewidth[highest_count[region_name]["status"]],
     )
 
+# Plot chart, including thickness of chart based on income status
 plt.title("Average Under-5 Mortality Rate (per 1000 Live Births) per Year")
 region_handles = [
     Line2D([0], [0], color=line.get_color(), linewidth=2, label=line.get_label())
